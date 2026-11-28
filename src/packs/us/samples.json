@@ -351,7 +351,7 @@
          {
           "id": "b31",
           "t": "p",
-          "text": "The safety of OSTREVIA was evaluated in two 16-week, randomized, double-blind, placebo-controlled studies (VERDANT-1 and VERDANT-2) in 1,248 adults with chronic hand eczema. Table 1 lists adverse reactions that occurred in at least 5% of patients treated with OSTREVIA and more often than with placebo."
+          "text": "The safety of OSTREVIA was evaluated in two 16-week, randomized, double-blind, placebo-controlled studies (VERDANT-1 and VERDANT-2) in 648 adults with chronic hand eczema. Table 1 lists adverse reactions that occurred in at least 5% of patients treated with OSTREVIA and more often than with placebo."
          },
          {
           "id": "b32",
@@ -359,9 +359,9 @@
           "rows": [
            [
             "Adverse reaction",
-            "OSTREVIA 10 mg (N=204)",
-            "OSTREVIA 25 mg (N=205)",
-            "Placebo (N=203)"
+            "OSTREVIA 10 mg (N=216)",
+            "OSTREVIA 25 mg (N=216)",
+            "Placebo (N=216)"
            ],
            [
             "Nasopharyngitis",
@@ -508,7 +508,7 @@
          {
           "id": "b45",
           "t": "p",
-          "text": "Of the 1,248 patients in the clinical studies, 115 (9%) were 65 years of age and older. No overall differences in safety or effectiveness were observed between these patients and younger adults."
+          "text": "Of the 648 patients in the clinical studies, 58 (9%) were 65 years of age and older. No overall differences in safety or effectiveness were observed between these patients and younger adults."
          }
         ]
        },
@@ -624,8 +624,8 @@
        {
         "id": "b55",
         "t": "p",
-        "text": "Two 16-week, randomized, double-blind, placebo-controlled studies (VERDANT-1 and VERDANT-2) enrolled 1,248 adults with moderate-to-severe chronic hand eczema inadequately controlled with topical corticosteroids. The primary endpoint was the proportion of patients with an Investigator Global Assessment (IGA) score of clear or almost clear (0 or 1) with at least a 2-grade improvement at week 16.",
-        "note": "Fictional studies VERDANT-1 (n=306) and VERDANT-2 (n=306); figures match the eCTD sample dossier Module 2.7.3."
+        "text": "Two 16-week, randomized, double-blind, placebo-controlled studies (VERDANT-1 and VERDANT-2) enrolled 648 adults with moderate-to-severe chronic hand eczema inadequately controlled with topical corticosteroids. The primary endpoint was the proportion of patients with an Investigator Global Assessment (IGA) score of clear or almost clear (0 or 1) with at least a 2-grade improvement at week 16.",
+        "note": "Fictional studies VERDANT-1 (n=324) and VERDANT-2 (n=324), 108 patients per arm, both completed. The eCTD Dossier Builder files the earlier first cohorts (VERDANT-1: 45 of 324; VERDANT-2: 48 of 324)."
        },
        {
         "id": "b56",
@@ -1340,7 +1340,7 @@
          {
           "id": "b31",
           "t": "p",
-          "text": "The safety of OSTREVIA was evaluated in two 16-week, randomized, double-blind, placebo-controlled studies (VERDANT-1 and VERDANT-2) in 1,248 adults with chronic hand eczema. Table 1 lists adverse reactions that occurred in at least 5% of patients treated with OSTREVIA and more often than with placebo."
+          "text": "The safety of OSTREVIA was evaluated in two 16-week, randomized, double-blind, placebo-controlled studies (VERDANT-1 and VERDANT-2) in 648 adults with chronic hand eczema. Table 1 lists adverse reactions that occurred in at least 5% of patients treated with OSTREVIA and more often than with placebo."
          },
          {
           "id": "b32",
@@ -1348,9 +1348,9 @@
           "rows": [
            [
             "Adverse reaction",
-            "OSTREVIA 10 mg (N=204)",
-            "OSTREVIA 25 mg (N=205)",
-            "Placebo (N=203)"
+            "OSTREVIA 10 mg (N=216)",
+            "OSTREVIA 25 mg (N=216)",
+            "Placebo (N=216)"
            ],
            [
             "Nasopharyngitis",
@@ -1492,7 +1492,7 @@
          {
           "id": "b45",
           "t": "p",
-          "text": "Of the 1,248 patients in the clinical studies, 115 (9%) were 65 years of age and older. No overall differences in safety or effectiveness were observed between these patients and younger adults."
+          "text": "Of the 648 patients in the clinical studies, 58 (9%) were 65 years of age and older. No overall differences in safety or effectiveness were observed between these patients and younger adults."
          }
         ]
        },
@@ -1608,8 +1608,8 @@
        {
         "id": "b55",
         "t": "p",
-        "text": "Two 16-week, randomized, double-blind, placebo-controlled studies (VERDANT-1 and VERDANT-2) enrolled 1,248 adults with moderate-to-severe chronic hand eczema inadequately controlled with topical corticosteroids. The primary endpoint was the proportion of patients with an Investigator Global Assessment (IGA) score of clear or almost clear (0 or 1) with at least a 2-grade improvement at week 16.",
-        "note": "Fictional studies VERDANT-1 (n=306) and VERDANT-2 (n=306); figures match the eCTD sample dossier Module 2.7.3."
+        "text": "Two 16-week, randomized, double-blind, placebo-controlled studies (VERDANT-1 and VERDANT-2) enrolled 648 adults with moderate-to-severe chronic hand eczema inadequately controlled with topical corticosteroids. The primary endpoint was the proportion of patients with an Investigator Global Assessment (IGA) score of clear or almost clear (0 or 1) with at least a 2-grade improvement at week 16.",
+        "note": "Fictional studies VERDANT-1 (n=324) and VERDANT-2 (n=324), 108 patients per arm, both completed. The eCTD Dossier Builder files the earlier first cohorts (VERDANT-1: 45 of 324; VERDANT-2: 48 of 324)."
        },
        {
         "id": "b56",
