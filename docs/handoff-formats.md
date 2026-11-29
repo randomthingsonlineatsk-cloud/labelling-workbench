@@ -15,7 +15,7 @@ All content is fictional and for training. None of these files is a regulatory s
 | CCDS change | `labelling-workbench/ccds-change` | This app (Changes) | Variations Classifier |
 | Rollout | `variations-classifier/ccds-rollout` | Variations Classifier | This app (Changes) |
 | CCSI | `labelling-workbench/ccsi` | This app (Export) | A pharmacovigilance app |
-| Labelling signal | `pv-app/labelling-signal` | A pharmacovigilance app | This app (Changes) |
+| Labelling signal | `pv-app/labelling-signal` | A pharmacovigilance app, or the eCTD Dossier Builder after a new data cut | This app (Changes) |
 | eCTD project | `ectd-dossier-builder/project` | eCTD Dossier Builder | This app (Projects) |
 
 ## Labelling package (schema 1)
