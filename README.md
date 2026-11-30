@@ -8,7 +8,7 @@ A browser-based practice tool for writing and checking drug labels. Write prescr
 - **proof** a carton or container mock-up against the approved text;
 - take a label through **author, reviewer and approver** sign-off with an append-only audit trail;
 - export a watermarked **label PDF**, an **annotated label**, a **check report**, a **comparison report** and a **practice SPL-style XML** file;
-- keep the labels in line with the **company core data sheet (CCDS)**: map every core statement, keep a **deviation register** with justifications, and see the **impact** of a new CCDS version;
+- keep the labels in line with the **company core data sheet (CCDS)**: map every core statement, keep a **deviation register** with justifications, and see the **impact** of a new CCDS version; set the **Investigator's Brochure**'s adverse reaction tables (an IB file from the [Protocol Builder](https://github.com/randomthingsonlineatsk-cloud/protocol-builder)) against the CCDS: listed, worded differently, only in a warning or missing, plus CCDS reactions the IB does not support, and add the missing ones to a draft;
 - run **labelling change requests** with a deadline per market, the **505(o)(4) clock** (supplement or rebuttal), and an **implementation tracker** (approval, first shipment, old stock out);
 - work through scripted **agency comment rounds** with a response table until the labelling is agreed;
 - write a one-page **Patient Medication Information** sheet to the proposed rule (a Watch item);
@@ -64,7 +64,7 @@ Company targets (30 days to submit a safety change, 90 for others, first shipmen
 
 **Core samples:** Ostrevia mapped against CCDS 3.0 (with two deliberate gaps), Ostrevia rolling out CCDS 4.0 (hepatitis B reactivation), Ostrevia responding to a 505(o)(4) notification (hypersensitivity, with six scripted agency comments and a promotional sentence to remove), and a blank PMI to write.
 
-**Core learning:** 4 lessons (12 to 15), 32 quiz questions, 5 drills (1.1.0 adds mapping the EU SmPC and leaflet to the CCDS) (the capstone rolls a CCDS change out to every market) and a separate core certificate.
+**Core learning:** 5 lessons (12 to 15, and 37: from the IB to the CCDS), 40 quiz questions, 5 drills (1.1.0 adds mapping the EU SmPC and leaflet to the CCDS) (the capstone rolls a CCDS change out to every market) and a separate core certificate.
 
 **EU pack 1.1.0, dated 2026-10-17.** Document kinds: SmPC (Annex I), Annex II, package leaflet (Annex IIIB), outer carton, blister and small immediate packaging (Annex IIIA), for a centrally authorised product. Built from:
 

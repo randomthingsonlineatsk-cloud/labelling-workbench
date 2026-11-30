@@ -19,6 +19,11 @@
    "id": 15,
    "label": "15. Implementation: from approval to the pharmacy shelf",
    "module": "core"
+  },
+  {
+   "id": 37,
+   "label": "37. From the Investigator's Brochure to the core data sheet",
+   "module": "core"
   }
  ],
  "questions": [
@@ -501,6 +506,126 @@
    "answer": 1,
    "why": "1.14.1 is draft labeling, 1.14.2 final labeling, 1.14.3 listed drug labeling.",
    "cite": "FDA eCTD Module 1 specification"
+  },
+  {
+   "id": "q37-1",
+   "topic": 37,
+   "module": "core",
+   "q": "Upper respiratory tract infection is a non-serious reaction in 12% of patients. Where does it belong?",
+   "options": [
+    "In the CCDS undesirable effects, not in the RSI",
+    "In the RSI and the CCDS",
+    "In the RSI only",
+    "In neither, as it is not serious"
+   ],
+   "answer": 0,
+   "why": "The RSI lists reactions expected to be serious, for SUSAR decisions; the CCDS lists every reaction, serious or not.",
+   "cite": "CTCG Q&A on the RSI; CIOMS III/V"
+  },
+  {
+   "id": "q37-2",
+   "topic": 37,
+   "module": "core",
+   "q": "The CCDS describes thrombosis in its warnings. The IB tables show deep vein thrombosis in 0.8% of patients. What is needed?",
+   "options": [
+    "Nothing: the warning covers it",
+    "Move the warning into the undesirable effects",
+    "A line in the RSI only",
+    "A line in the undesirable effects as uncommon; the warning stays"
+   ],
+   "answer": 3,
+   "why": "A warning describes and manages a risk; the undesirable effects list each reaction with its frequency. 0.8% is uncommon.",
+   "cite": "EU SmPC guideline, sections 4.4 and 4.8"
+  },
+  {
+   "id": "q37-3",
+   "topic": 37,
+   "module": "core",
+   "q": "A reaction occurs in 1 in 50 treated patients. Which CIOMS category is it?",
+   "options": [
+    "Uncommon",
+    "Rare",
+    "Common",
+    "Very common"
+   ],
+   "answer": 2,
+   "why": "Common is 1 in 100 to fewer than 1 in 10; 1 in 50 is 2%.",
+   "cite": "CIOMS III; EU SmPC guideline"
+  },
+  {
+   "id": "q37-4",
+   "topic": 37,
+   "module": "core",
+   "q": "The IB counts “upper respiratory tract infection”; the CCDS lists “nasopharyngitis”. What should the writer do?",
+   "options": [
+    "Add nasopharyngitis to the RSI",
+    "Agree one term, or group them openly, so both count the same cases",
+    "Keep both as they are: the terms are close",
+    "Delete the CCDS term"
+   ],
+   "answer": 1,
+   "why": "Different terms count different cases; the frequency in the label must match the data it comes from.",
+   "cite": "CIOMS V"
+  },
+  {
+   "id": "q37-6",
+   "topic": 37,
+   "module": "core",
+   "q": "Edition 4 of an IB adds deep vein thrombosis as an adverse reaction. How does it reach the CCDS?",
+   "options": [
+    "Through the labelling committee, as a new CCDS version",
+    "Automatically, on the IB release date",
+    "Only after the next periodic report",
+    "It does not: the IB and CCDS are independent"
+   ],
+   "answer": 0,
+   "why": "The CCDS changes by a committee decision recorded as a new version; the IB is the evidence, not the trigger by itself.",
+   "cite": "CIOMS III/V"
+  },
+  {
+   "id": "q37-7",
+   "topic": 37,
+   "module": "core",
+   "q": "An IB lists a reaction at 3% on the drug and 4% on placebo. What does the writer need before calling it a reaction?",
+   "options": [
+    "Nothing more: 3% is common",
+    "A higher placebo rate",
+    "An entry in the RSI",
+    "Another reason, such as a dose response, the mechanism or rechallenge"
+   ],
+   "answer": 3,
+   "why": "A rate no higher than placebo does not show causation; other evidence has to support it.",
+   "cite": "CIOMS V; EU SmPC guideline 4.8"
+  },
+  {
+   "id": "q37-8",
+   "topic": 37,
+   "module": "core",
+   "q": "The CCDS lists acne, but no IB adverse reaction table does. What should happen?",
+   "options": [
+    "Add it to the RSI",
+    "Ignore it: the CCDS always wins",
+    "Find its source and keep it only with evidence; if it holds, the next IB edition lists it too",
+    "Delete it from the CCDS at once"
+   ],
+   "answer": 2,
+   "why": "Both documents should rest on the same evidence; a gap either way needs the source found.",
+   "cite": "CIOMS III/V"
+  },
+  {
+   "id": "q37-5",
+   "topic": 37,
+   "module": "core",
+   "q": "For an EU trial of an authorised product, what can serve as the RSI?",
+   "options": [
+    "The Medication Guide",
+    "SmPC section 4.8",
+    "The CCDS",
+    "The CCSI"
+   ],
+   "answer": 1,
+   "why": "For an authorised product the SmPC section 4.8 can be the RSI; the CCDS alone is not accepted.",
+   "cite": "CTCG Q&A on the RSI, question 7.9"
   }
  ]
 }

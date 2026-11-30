@@ -2,8 +2,13 @@
  "id": "core",
  "name": "Core data sheet and change management",
  "short": "Core",
- "version": "1.2.0",
+ "version": "1.3.0",
  "changes": [
+  {
+   "version": "1.3.0",
+   "date": "2026-11-30",
+   "notes": "From the Investigator's Brochure to the CCDS: load an IB file from the Protocol Builder and set its adverse reaction tables against the effective CCDS (listed, worded differently, only in a warning, missing, and CCDS reactions the IB does not support), with a button to add the missing reactions to a draft. New lesson 37 and eight quiz questions."
+  },
   {
    "version": "1.2.0",
    "date": "2026-11-09",

@@ -1,0 +1,262 @@
+{
+ "format": "protocol-builder/ib",
+ "schema": 1,
+ "exportedUtc": "2026-11-30T00:00:00.000Z",
+ "notice": "Training only. Fictional product, sponsor and studies.",
+ "learner": {
+  "userId": "sample",
+  "classId": null
+ },
+ "product": {
+  "id": "lumiravostat",
+  "name": "lumiravostat (Ostrevia)",
+  "code": "HRP-4417",
+  "sponsor": "Halcyon Ridge Pharmaceuticals (fictional)",
+  "type": "small",
+  "stage": "late"
+ },
+ "edition": 4,
+ "editionReplaced": 3,
+ "releaseDate": "2026-10-15",
+ "dataCutoff": "2026-08-31",
+ "basis": {
+  "kind": "ib"
+ },
+ "ectd": {
+  "region": "US",
+  "section": "1.14.4.1",
+  "title": "Investigator's Brochure - lumiravostat (Ostrevia) (Edition 4)",
+  "fileName": "investigators-brochure-edition-4.pdf"
+ },
+ "rsi": [
+  {
+   "term": "Alanine aminotransferase increased",
+   "soc": "Investigations",
+   "frequency": "Common (3.5%)"
+  },
+  {
+   "term": "Deep vein thrombosis",
+   "soc": "Vascular disorders",
+   "frequency": "Uncommon (0.8%)"
+  }
+ ],
+ "adr": [
+  {
+   "study": "HRP-201",
+   "title": "Table 14.3.1 of the HRP-201 report",
+   "population": "Safety population",
+   "groups": [
+    {
+     "name": "Placebo",
+     "N": 60
+    },
+    {
+     "name": "Lumiravostat 5 mg",
+     "N": 60
+    },
+    {
+     "name": "Lumiravostat 10 mg",
+     "N": 60
+    },
+    {
+     "name": "Lumiravostat 25 mg",
+     "N": 60
+    }
+   ],
+   "rows": [
+    {
+     "soc": "Infections and infestations",
+     "pt": "Upper respiratory tract infection",
+     "n": [
+      4,
+      6,
+      7,
+      9
+     ]
+    },
+    {
+     "soc": "Investigations",
+     "pt": "Alanine aminotransferase increased",
+     "n": [
+      1,
+      1,
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "study": "HRP-301",
+   "title": "VERDANT-1 first cohort, unblinded for the IB by the independent statistician (data cut 2026-08-31)",
+   "population": "Safety population",
+   "groups": [
+    {
+     "name": "Placebo",
+     "N": 60
+    },
+    {
+     "name": "Lumiravostat 10 mg",
+     "N": 60
+    },
+    {
+     "name": "Lumiravostat 25 mg",
+     "N": 60
+    }
+   ],
+   "rows": [
+    {
+     "soc": "Infections and infestations",
+     "pt": "Upper respiratory tract infection",
+     "n": [
+      4,
+      7,
+      8
+     ]
+    },
+    {
+     "soc": "Investigations",
+     "pt": "Alanine aminotransferase increased",
+     "n": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "soc": "Infections and infestations",
+     "pt": "Herpes zoster",
+     "n": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "soc": "Vascular disorders",
+     "pt": "Deep vein thrombosis",
+     "n": [
+      0,
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "study": "HRP-302",
+   "title": "VERDANT-2 first cohort (data cut 2026-08-31)",
+   "population": "Safety population",
+   "groups": [
+    {
+     "name": "Placebo",
+     "N": 50
+    },
+    {
+     "name": "Lumiravostat 10 mg",
+     "N": 50
+    },
+    {
+     "name": "Lumiravostat 25 mg",
+     "N": 50
+    }
+   ],
+   "rows": [
+    {
+     "soc": "Infections and infestations",
+     "pt": "Upper respiratory tract infection",
+     "n": [
+      3,
+      5,
+      6
+     ]
+    },
+    {
+     "soc": "Investigations",
+     "pt": "Alanine aminotransferase increased",
+     "n": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "soc": "Vascular disorders",
+     "pt": "Deep vein thrombosis",
+     "n": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "soc": "Infections and infestations",
+     "pt": "Herpes zoster",
+     "n": [
+      0,
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "study": "HRP-303",
+   "title": "HRP-303 open-label long-term study, 52-week cut (data cut 2026-08-31)",
+   "population": "Safety population",
+   "groups": [
+    {
+     "name": "Lumiravostat 10 mg",
+     "N": 110
+    },
+    {
+     "name": "Lumiravostat 25 mg",
+     "N": 110
+    }
+   ],
+   "rows": [
+    {
+     "soc": "Infections and infestations",
+     "pt": "Upper respiratory tract infection",
+     "n": [
+      14,
+      17
+     ]
+    },
+    {
+     "soc": "Investigations",
+     "pt": "Alanine aminotransferase increased",
+     "n": [
+      3,
+      5
+     ]
+    },
+    {
+     "soc": "Infections and infestations",
+     "pt": "Herpes zoster",
+     "n": [
+      2,
+      3
+     ]
+    },
+    {
+     "soc": "Vascular disorders",
+     "pt": "Deep vein thrombosis",
+     "n": [
+      1,
+      2
+     ]
+    }
+   ]
+  }
+ ],
+ "findings": {
+  "high": 2,
+  "medium": 0,
+  "low": 0
+ },
+ "citedBy": {
+  "protocol": "HRP-301",
+  "edition": 3
+ }
+}

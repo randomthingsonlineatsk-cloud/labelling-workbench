@@ -29,7 +29,7 @@ const addPara = (doc, num, text) => findSection(doc, num).blocks.push({ id: `t${
 t('pack merge: core rules, sources, lessons, drills and samples are present', () => {
   for (const id of ['CORE-MAP', 'CORE-DEV-JUST', 'CORE-VERSION', 'CORE-AGENCY', 'US-PMI-HEAD']) assert.ok(pack.rules.some((r) => r.id === id), id);
   for (const r of pack.rules) assert.ok(pack.sources.some((s) => s.id === r.src), `${r.id} source`);
-  assert.equal(pack.lessons.lessons.filter((l) => l.module === 'core').length, 4);
+  assert.equal(pack.lessons.lessons.filter((l) => l.module === 'core').length, 5);
   assert.equal(pack.drills.drills.filter((d) => d.module === 'core' && d.capstone).length, 1);
   for (const s of pack.samples.filter((x) => x.module === 'core')) assert.ok(s.docs.length >= 2, s.id);
   assert.ok(pack.kinds.includes('pmi'));
@@ -306,7 +306,7 @@ t('project file round trip keeps the CCDS, mapping, change requests and their li
 t('core certificate: its own lessons, core quiz round and the core capstone', () => {
   const lessonsDone = Object.fromEntries(pack.lessons.lessons.map((l) => [`us-${l.id}`, { best: 100 }]));
   let st = certificateStatus({ region: 'core', lessons: pack.lessons, drills: pack.drills, attempts: [], lessonsDone });
-  assert.equal(st.lessons.length, 4);
+  assert.equal(st.lessons.length, 5);
   assert.equal(st.drills.length, 5);
   assert.equal(st.eligible, false);
   st = certificateStatus({ region: 'core', lessons: pack.lessons, drills: pack.drills, attempts: [{ kind: 'quiz', topic: 'all', score: 100, total: 10 }, { kind: 'drill', drillId: 'ccds-rollout', score: 100 }], lessonsDone });

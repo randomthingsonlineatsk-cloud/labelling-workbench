@@ -5,6 +5,8 @@ import { newChange, today } from '../../engine/changes.js';
 import { ccsiFile } from '../../engine/handoff.js';
 import { download, slug } from '../../engine/io.js';
 import { RuleCard } from '../../components/ui.jsx';
+import { parseIbFile, ibAgainstCcds, draftFromIb } from '../../engine/ibccds.js';
+import OSTREVIA_IB4 from '../../data/ib-ostrevia-ed4.json';
 
 const clone = (x) => JSON.parse(JSON.stringify(x));
 const KIND_TARGET_HINT = { pi: 'PI: section numbers, bw, hl', mg: 'Medication Guide: m1 to m10' };
@@ -78,6 +80,8 @@ export default function Core({ project, doc, docs, product, setTab }) {
           <Statements version={view} editable={editableV} onEdit={editSt} onAdd={() => mutate((p) => { const v = versionByV(p.ccds, view.v); v.statements.push({ key: `s${Date.now().toString(36)}`, heading: 'Special warnings and precautions', text: '', ccsi: true, targets: { pi: ['5'], mg: [] }, terms: { pi: [], mg: [] } }); })} onRemove={(key) => mutate((p) => { const v = versionByV(p.ccds, view.v); v.statements = v.statements.filter((s) => s.key !== key); })} />
         </div>
       )}
+
+      <FromIb project={project} product={product} cur={cur} mutate={mutate} toast={toast} onDraft={(v) => setViewV(v)} />
 
       {(impact.length > 0 || lastEff.length > 0) && (
         <div className="panel" style={{ marginBottom: '1rem' }}>
@@ -188,5 +192,58 @@ function Mapping({ doc, project, cur, updateDoc, pack }) {
         </table>
       </div>
     </div>
+  );
+}
+
+const STATUS_LABEL = { listed: ['Listed', 'ok'], worded: ['Worded differently', 'medium'], 'warning-only': ['Only in a warning', 'high'], missing: ['Missing', 'high'] };
+
+// From the IB to the CCDS: the IB's adverse reaction tables set against the effective CCDS.
+function FromIb({ project, product, cur, mutate, toast, onDraft }) {
+  const ib = project.ib ?? null;
+  const res = useMemo(() => (ib && cur ? ibAgainstCcds(ib, cur) : null), [ib, cur]);
+  const keep = (f) => { const { html, ...rest } = f; return rest; };
+  const load = (f, msg) => mutate((p) => { p.ib = keep(f); }, msg);
+  const importFile = async (file) => { try { const f = parseIbFile(await file.text()); await load(f, `IB edition ${f.edition} of ${f.product.name} loaded.`); } catch (e) { toast(e.message, 'error'); } };
+  const otherProduct = ib && product?.brandName && !ib.product.name.toLowerCase().includes(product.brandName.toLowerCase());
+  return (
+    <details className="panel" style={{ marginBottom: '1rem' }} open={!!ib}>
+      <summary style={{ cursor: 'pointer' }}><h3 style={{ display: 'inline', margin: 0 }}>From the Investigator's Brochure</h3> <span className="small muted">{ib ? `${ib.product.name}, edition ${ib.edition} (${ib.releaseDate})` : 'no IB loaded'}</span></summary>
+      <p className="small muted">The IB's adverse reaction tables are the clinical evidence behind the undesirable effects of the CCDS. Load an IB file from the <a href="https://randomthingsonlineatsk-cloud.github.io/protocol-builder/" target="_blank" rel="noreferrer">Protocol Builder</a> (Brochure, Output tab, “IB file”) to set each reaction against CCDS {cur?.v ?? '(none effective)'}.</p>
+      <div className="row">
+        <button className="btn small" onClick={() => load(OSTREVIA_IB4, 'Ostrevia IB edition 4 loaded.')}>Use Ostrevia's IB, edition 4</button>
+        <label className="btn small">Import IB file<input type="file" accept=".json,application/json" className="sr-only" onChange={(e) => { if (e.target.files[0]) importFile(e.target.files[0]); e.target.value = ''; }} /></label>
+        {ib && <button className="btn small ghost" onClick={() => mutate((p) => { delete p.ib; }, 'IB removed from the project.')}>Remove</button>}
+      </div>
+      {otherProduct && <p className="callout warn small">This IB is for {ib.product.name}; the project's product is {product.brandName}.</p>}
+      {ib && !cur && <p className="small muted">Make a CCDS version effective to compare it with the IB.</p>}
+      {res && (<>
+        <p className="small" style={{ marginTop: '.75rem' }}>Pooled from {ib.adr.length} table{ib.adr.length === 1 ? '' : 's'} ({ib.adr.map((t) => t.study).join(', ')}): {res.N} participants on {ib.product.name.split(' ')[0]}, {res.C} on a control. {res.counts.listed} listed, {res.counts.worded} worded differently, {res.counts['warning-only']} only in a warning, {res.counts.missing} missing.</p>
+        <div className="table-wrap" tabIndex={0}>
+          <table className="data">
+            <thead><tr><th>IB reaction</th><th>Pooled frequency</th><th>CCDS {cur.v}</th><th>What to do</th></tr></thead>
+            <tbody>
+              {res.rows.map((r) => (
+                <tr key={r.pt}>
+                  <td style={{ minWidth: 160 }}><b className="small">{r.pt}</b><div className="small muted">{r.soc}</div><div className="small muted">{r.rsiNote}</div></td>
+                  <td className="small" style={{ minWidth: 170 }}>{r.freq}{r.placeboNote && <div style={{ color: 'var(--high)' }}>{r.placeboNote}</div>}</td>
+                  <td><span className={`pill ${STATUS_LABEL[r.status][1]}`}>{STATUS_LABEL[r.status][0]}</span></td>
+                  <td className="small" style={{ minWidth: 260 }}>{r.advice}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {res.ccdsOnly.length > 0 && (
+          <div style={{ marginTop: '.75rem' }}>
+            <b className="small">In the CCDS but not in the IB's tables</b>
+            <ul className="small" style={{ margin: '.25rem 0' }}>{res.ccdsOnly.map((x) => <li key={x.term}><b>{x.term}</b>: {x.advice}</li>)}</ul>
+          </div>
+        )}
+        {(res.counts.missing + res.counts['warning-only']) > 0 && (
+          <button className="btn primary" style={{ marginTop: '.5rem' }} onClick={async () => { try { let out; await mutate((p) => { out = draftFromIb(p.ccds, p.ib); }, ''); toast(`Draft ${out.draft.v}: ${out.added.length} reaction(s) added as one undesirable effects statement. Check the wording, then give the committee's reason and make it effective.`); onDraft(out.draft.v); } catch (e) { toast(e.message, 'error'); } }}>Add the missing reactions to a draft CCDS</button>
+        )}
+        <p className="small muted" style={{ marginTop: '.5rem' }}>Terms are app-made, in the style of MedDRA; not MedDRA. Lesson 37 explains what changes on the way from the IB to the CCDS.</p>
+      </>)}
+    </details>
   );
 }

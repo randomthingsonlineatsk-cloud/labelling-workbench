@@ -135,6 +135,50 @@
     "tab": "core"
    },
    "watch": false
+  },
+  {
+   "id": 37,
+   "module": "core",
+   "title": "From the Investigator's Brochure to the core data sheet",
+   "minutes": 8,
+   "sections": [
+    {
+     "h": "Two documents, two jobs",
+     "p": [
+      "The Investigator's Brochure (IB) tells investigators what is known about a product while it is being studied (ICH E6(R3), Appendix A). Its reference safety information (RSI) lists the serious adverse reactions the sponsor expects, and it is used for one decision: whether a serious suspected reaction is unexpected, and so a SUSAR to report fast.",
+      "The company core data sheet (CCDS) is the global reference for a product that is marketed or about to be. Its safety part, the CCSI, is the minimum every local label should carry. At first approval the CCDS is drafted from the same clinical data that fed the late IB editions, so the two have to agree."
+     ]
+    },
+    {
+     "h": "What carries over",
+     "p": [
+      "The adverse reaction tables carry over: the terms the company judges to be caused by the product, pooled across the trials, with a frequency for each. So do the risks the IB describes for investigators, such as a class risk or a finding from the animal studies, which may become warnings.",
+      "Frequencies use the CIOMS categories that SmPC section 4.8 uses: very common (at least 1 in 10), common (1 in 100 to 1 in 10), uncommon (1 in 1,000 to 1 in 100), rare and very rare. They come from the pool of trials, with the control arms alongside."
+     ]
+    },
+    {
+     "h": "What changes",
+     "p": [
+      "The scope widens. The RSI holds only reactions expected to be serious; a non-serious reaction does not belong there. The undesirable effects of the CCDS list every reaction, serious or not, so upper respiratory tract infection can leave the RSI and still belong in the CCDS.",
+      "One term per reaction. If the IB counts “upper respiratory tract infection” and the CCDS says “nasopharyngitis”, the two count different cases. Agree one term, or group them openly, for example “upper respiratory tract infection (including nasopharyngitis)”.",
+      "A warning is not a listing. A reaction described in the warnings, such as thrombosis or raised liver enzymes, still needs its own line in the undesirable effects, with its frequency.",
+      "Evidence is needed both ways. A reaction no more frequent than on placebo needs another reason to be called a reaction, such as a dose response or the mechanism. A CCDS reaction that no IB table supports needs its source found (pooled phase 3 data, post-marketing reports, the class), or it should go."
+     ]
+    },
+    {
+     "h": "Keeping them in step",
+     "p": [
+      "Once the product is authorised in the EU, its SmPC section 4.8 can serve as the RSI for trials of it; the CCDS alone is not accepted as the RSI (CTCG Q&A on the RSI, question 7.9). A reaction added to the CCDS after a signal should reach the next IB edition, and a new reaction in the IB, such as deep vein thrombosis in Ostrevia's edition 4, should reach the CCDS through the labelling committee.",
+      "On the Core data sheet tab, “From the Investigator's Brochure” loads an IB file from the Protocol Builder and sets each IB reaction against the effective CCDS: listed, worded differently, only in a warning, or missing. It also lists the CCDS reactions the IB's tables do not support, and can add the missing ones to a draft CCDS for the committee."
+     ]
+    }
+   ],
+   "tryIt": {
+    "sample": "ostrevia-ccds",
+    "doc": "pi",
+    "tab": "core"
+   },
+   "watch": false
   }
  ]
 }

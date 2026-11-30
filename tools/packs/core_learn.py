@@ -59,6 +59,26 @@ LESSONS = [
             'Approved labels go into the dossier: in the US, Module 1.14 (draft labelling in 1.14.1, final in 1.14.2). The app exports a labelling package that the eCTD Dossier Builder imports into the right Module 1 sections, and the current CCSI as a file for pharmacovigilance.',
         ]),
     ], try_it={'sample': 'ostrevia-ccds4', 'doc': 'pi', 'tab': 'core'}),
+    L(37, "From the Investigator's Brochure to the core data sheet", 8, [
+        ('Two documents, two jobs', [
+            "The Investigator's Brochure (IB) tells investigators what is known about a product while it is being studied (ICH E6(R3), Appendix A). Its reference safety information (RSI) lists the serious adverse reactions the sponsor expects, and it is used for one decision: whether a serious suspected reaction is unexpected, and so a SUSAR to report fast.",
+            'The company core data sheet (CCDS) is the global reference for a product that is marketed or about to be. Its safety part, the CCSI, is the minimum every local label should carry. At first approval the CCDS is drafted from the same clinical data that fed the late IB editions, so the two have to agree.',
+        ]),
+        ('What carries over', [
+            "The adverse reaction tables carry over: the terms the company judges to be caused by the product, pooled across the trials, with a frequency for each. So do the risks the IB describes for investigators, such as a class risk or a finding from the animal studies, which may become warnings.",
+            'Frequencies use the CIOMS categories that SmPC section 4.8 uses: very common (at least 1 in 10), common (1 in 100 to 1 in 10), uncommon (1 in 1,000 to 1 in 100), rare and very rare. They come from the pool of trials, with the control arms alongside.',
+        ]),
+        ('What changes', [
+            'The scope widens. The RSI holds only reactions expected to be serious; a non-serious reaction does not belong there. The undesirable effects of the CCDS list every reaction, serious or not, so upper respiratory tract infection can leave the RSI and still belong in the CCDS.',
+            'One term per reaction. If the IB counts “upper respiratory tract infection” and the CCDS says “nasopharyngitis”, the two count different cases. Agree one term, or group them openly, for example “upper respiratory tract infection (including nasopharyngitis)”.',
+            'A warning is not a listing. A reaction described in the warnings, such as thrombosis or raised liver enzymes, still needs its own line in the undesirable effects, with its frequency.',
+            'Evidence is needed both ways. A reaction no more frequent than on placebo needs another reason to be called a reaction, such as a dose response or the mechanism. A CCDS reaction that no IB table supports needs its source found (pooled phase 3 data, post-marketing reports, the class), or it should go.',
+        ]),
+        ('Keeping them in step', [
+            "Once the product is authorised in the EU, its SmPC section 4.8 can serve as the RSI for trials of it; the CCDS alone is not accepted as the RSI (CTCG Q&A on the RSI, question 7.9). A reaction added to the CCDS after a signal should reach the next IB edition, and a new reaction in the IB, such as deep vein thrombosis in Ostrevia's edition 4, should reach the CCDS through the labelling committee.",
+            "On the Core data sheet tab, “From the Investigator's Brochure” loads an IB file from the Protocol Builder and sets each IB reaction against the effective CCDS: listed, worded differently, only in a warning, or missing. It also lists the CCDS reactions the IB's tables do not support, and can add the missing ones to a draft CCDS for the committee.",
+        ]),
+    ], try_it={'sample': 'ostrevia-ccds', 'doc': 'pi', 'tab': 'core'}),
 ]
 
 
@@ -126,6 +146,14 @@ QUESTIONS = [
     Q('q14-8', 14, 'Which trigger in this app has a response clock set by statute?', ['A 505(o)(4) notification', 'A CCDS update', 'An RLD change', 'An internal signal'], 0, '505(o)(4) gives 30 days to respond; company targets are internal choices.', 'FD&C Act 505(o)(4)'),
     Q('q15-7', 15, 'Where does EU product information go in the eCTD?', ['Module 1.3.1', 'Module 1.14', 'Module 2.5', 'Module 3.2.P.7'], 0, '1.3.1 holds the SmPC, Annex II, labelling and package leaflet.', 'EU Module 1 specification'),
     Q('q15-8', 15, 'In US Module 1, what goes in 1.14.1?', ['Draft labeling', 'Final labeling', 'Listed drug labeling', 'Promotional material'], 0, '1.14.1 is draft labeling, 1.14.2 final labeling, 1.14.3 listed drug labeling.', 'FDA eCTD Module 1 specification'),
+    Q('q37-1', 37, "Upper respiratory tract infection is a non-serious reaction in 12% of patients. Where does it belong?", ['In the CCDS undesirable effects, not in the RSI', 'In the RSI and the CCDS', 'In the RSI only', 'In neither, as it is not serious'], 0, 'The RSI lists reactions expected to be serious, for SUSAR decisions; the CCDS lists every reaction, serious or not.', 'CTCG Q&A on the RSI; CIOMS III/V'),
+    Q('q37-2', 37, 'The CCDS describes thrombosis in its warnings. The IB tables show deep vein thrombosis in 0.8% of patients. What is needed?', ['A line in the undesirable effects as uncommon; the warning stays', 'Nothing: the warning covers it', 'Move the warning into the undesirable effects', 'A line in the RSI only'], 0, 'A warning describes and manages a risk; the undesirable effects list each reaction with its frequency. 0.8% is uncommon.', 'EU SmPC guideline, sections 4.4 and 4.8'),
+    Q('q37-3', 37, 'A reaction occurs in 1 in 50 treated patients. Which CIOMS category is it?', ['Common', 'Very common', 'Uncommon', 'Rare'], 0, 'Common is 1 in 100 to fewer than 1 in 10; 1 in 50 is 2%.', 'CIOMS III; EU SmPC guideline'),
+    Q('q37-4', 37, 'The IB counts “upper respiratory tract infection”; the CCDS lists “nasopharyngitis”. What should the writer do?', ['Agree one term, or group them openly, so both count the same cases', 'Keep both as they are: the terms are close', 'Delete the CCDS term', 'Add nasopharyngitis to the RSI'], 0, 'Different terms count different cases; the frequency in the label must match the data it comes from.', 'CIOMS V'),
+    Q('q37-6', 37, "Edition 4 of an IB adds deep vein thrombosis as an adverse reaction. How does it reach the CCDS?", ['Through the labelling committee, as a new CCDS version', 'Automatically, on the IB release date', 'Only after the next periodic report', 'It does not: the IB and CCDS are independent'], 0, 'The CCDS changes by a committee decision recorded as a new version; the IB is the evidence, not the trigger by itself.', 'CIOMS III/V'),
+    Q('q37-7', 37, 'An IB lists a reaction at 3% on the drug and 4% on placebo. What does the writer need before calling it a reaction?', ['Another reason, such as a dose response, the mechanism or rechallenge', 'Nothing more: 3% is common', 'A higher placebo rate', 'An entry in the RSI'], 0, 'A rate no higher than placebo does not show causation; other evidence has to support it.', 'CIOMS V; EU SmPC guideline 4.8'),
+    Q('q37-8', 37, 'The CCDS lists acne, but no IB adverse reaction table does. What should happen?', ['Find its source and keep it only with evidence; if it holds, the next IB edition lists it too', 'Delete it from the CCDS at once', 'Add it to the RSI', 'Ignore it: the CCDS always wins'], 0, 'Both documents should rest on the same evidence; a gap either way needs the source found.', 'CIOMS III/V'),
+    Q('q37-5', 37, 'For an EU trial of an authorised product, what can serve as the RSI?', ['SmPC section 4.8', 'The CCDS', 'The CCSI', 'The Medication Guide'], 0, 'For an authorised product the SmPC section 4.8 can be the RSI; the CCDS alone is not accepted.', 'CTCG Q&A on the RSI, question 7.9'),
 ]
 
 DRILLS = [
